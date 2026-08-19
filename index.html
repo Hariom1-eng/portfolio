@@ -144,6 +144,12 @@ section{position:relative;z-index:2}
 .project-thumb{height:190px;background:linear-gradient(135deg,#0f0f1a,#1a1a2e);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .project-card.featured .project-thumb{height:230px}
 .thumb-icon{font-size:42px;opacity:0.28;transition:all 0.4s}
+.thumb-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;   /* remove fade */
+}
 .project-card:hover .thumb-icon{opacity:0.55;transform:scale(1.15)}
 .thumb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--card) 100%)}
 .project-tags-thumb{position:absolute;top:14px;left:14px;display:flex;gap:7px;flex-wrap:wrap}
@@ -377,8 +383,16 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
       <button class="filter-btn">Backend</button>
     </div>
     <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/hotelreviewer.png"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Spring Boot</span><span class="ptag">React.js</span><span class="ptag">Redis</span></div></div>
+        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">CheckMyStay - An Hotel Reviewer Webpage  </h3><p class="project-desc">Developed a responsive React-based hotel management platform with Auth0 authentication, hotel search and details, favorites, ratings, reviews, user profiles, API service integration using Axios, and responsive UI components powered by React Router, TanStack Query, Tailwind CSS, and Vite.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">&#10003; Code</a></div></div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/securescan.png"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">MERN</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
+        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">SecureScan - An URL scanner webpage </h3><p class="project-desc">SecureScan is a full-stack cybersecurity platform that automates website vulnerability assessments, including DNS, SSL/TLS, open-port, and HTTP security checks.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">&#10003; Code</a></div></div>
+      </div>
       <div class="project-card featured reveal">
-        <div class="project-thumb"><div class="thumb-icon"><img src="" alt="Portfolio Website" /></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag"> TailwindCSS</span><span class="ptag">JavaScript</span></div></div>
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/portfolio.png" alt="Portfolio Website" /></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag"> TailwindCSS</span><span class="ptag">JavaScript</span></div></div>
         <div class="project-body"><div class="project-num">01 &mdash; Featured Project</div><h3 class="project-title">Portfolio Website</h3><p class="project-desc">A frontend project where I started my coding  jurning with my  first frontend project .</p><div class="project-links"></div><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="#" class="plink">&#10003; Code</a></div></div>
       </div>
       <div class="project-card reveal">
@@ -395,7 +409,7 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
         <div class="project-body"><div class="project-num">03</div><h3 class="project-title">InterviewPre</h3><p class="project-desc">"Real interviews, real questions, real answers. Build your confidence by interacting with a community-driven library of authentic interview insights.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="#" class="plink">&#10003; Code</a></div></div>
       </div>
       <div class="project-card reveal">
-        <div class="project-thumb"><div class="thumb-icon"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">MERN</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/greenmitra.png"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">MERN</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
         <div class="project-body"><div class="project-num">03</div><h3 class="project-title">Soil Nutrition Monitoring System </h3><p class="project-desc">An advanced IoT solution designed for modern precision farming. Using high-sensitivity NPK and moisture sensors, the system provides continuous, real-time analysis of soil health, transmitting critical data to a centralized dashboard to optimize fertilizer use and maximize crop yields.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">&#10003; Code</a></div></div>
       </div>
     </div>
@@ -448,13 +462,13 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
 
       <div class="cert-card reveal" data-cat="web">
         <div class="cert-header">
-          <div class="cert-logo">&#9883;&#65039;</div>
+          <div class="cert-logo">&#129504;</div>
           <div class="cert-badges">
             <span class="cert-status verified">Verified</span>
             <span class="cert-platform-badge">NVIDIA</span>
           </div>
         </div>
-        <div class="cert-title">React &mdash; The Complete Guide (Hooks, Context, Redux)</div>
+        <div class="cert-title">Fundamentals of Deep Learning &mdash; The Complete Training on Deep Learning</div>
         <div class="cert-issuer">NVIDIA &mdash; Maximilian Schwarzm&uuml;ller</div>
         <div class="cert-desc">In-depth Deep Learning course covering components, Linear Regression, Logistic Regression, Neural Networks, and AI Tools.</div>
         <div class="cert-skills-row">
@@ -465,7 +479,7 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
         </div>
         <div class="cert-meta">
           <span class="cert-date">2026</span>
-          <a href="#" class="cert-link">&#8599; View Certificate</a>
+          <a href="assets/Images/nvidia.png" class="cert-link">&#8599; View Certificate</a>
         </div>
       </div>
 
@@ -488,7 +502,7 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
         </div>
         <div class="cert-meta">
           <span class="cert-date">2023</span>
-          <a href="#" class="cert-link">&#8599; View Certificate</a>
+          <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS34S54720027004308767" class="cert-link">&#8599; View Certificate</a>
         </div>
       </div>
 
@@ -511,13 +525,12 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
         </div>
         <div class="cert-meta">
           <span class="cert-date">Jan-Apr 2025</span>
-          <a href="#" class="cert-link">&#8599; View Certificate</a>
+          <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS57S124720071804308767" class="cert-link">&#8599; View Certificate</a>
         </div>
       </div>
-
-      <div class="cert-card reveal" data-cat="cloud">
+      <div class="cert-card reveal" data-cat="cs">
         <div class="cert-header">
-          <div class="cert-logo">&#9925;&#65039;</div>
+          <div class="cert-logo">&#128218;</div>
           <div class="cert-badges">
             <span class="cert-status verified">Verified</span>
             <span class="cert-platform-badge">GOOGLE</span>
@@ -527,16 +540,18 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
         <div class="cert-issuer">Google Cloud Skills Boost</div>
         <div class="cert-desc">Introductory course on Google Cloud Platform covering Compute Engine, Cloud Storage, Cloud SQL, and deploying containerized applications with Docker.</div>
         <div class="cert-skills-row">
-          <span class="cert-skill-tag">Google Cloud</span>
-          <span class="cert-skill-tag">Docker</span>
-          <span class="cert-skill-tag">Cloud SQL</span>
+          <span class="cert-skill-tag">AWS</span>
+          <span class="cert-skill-tag">Cloud Security</span>
+          <span class="cert-skill-tag">Scalable Infrastructure</span>
+          <span class="cert-skill-tag">EC2</span>
         </div>
         <div class="cert-meta">
-          <span class="cert-date">2025 &middot; Completed</span>
-          <!-- <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent3)">Expected Soon</span> -->
-           <a href="#" class="cert-link">&#8599; View Certificate</a>
+          <span class="cert-date">Jan-Apr 2025</span>
+          <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential" class="cert-link">&#8599; View Certificate</a>
         </div>
       </div>
+
+      
 
       <div class="cert-card reveal" data-cat="cs">
         <div class="cert-header">
@@ -557,7 +572,7 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
         </div>
         <div class="cert-meta">
           <span class="cert-date">2024</span>
-          <a href="#" class="cert-link">&#8599; View Certificate</a>
+          <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS145S537200513" class="cert-link">&#8599; View Certificate</a>
         </div>
       </div>
 
