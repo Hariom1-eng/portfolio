@@ -255,6 +255,168 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
 @keyframes scrollDown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:1024px){.cert-grid{grid-template-columns:repeat(2,1fr)}.cert-card.featured-cert{grid-column:span 2}.cert-stats-row{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){nav{padding:16px 20px}.nav-links{display:none}.hero-inner{grid-template-columns:1fr;gap:36px;display:flex; flex-direction:column;align-items:center; text-align:center;}.about-grid,.contact-inner,.exp-empty-wrap{grid-template-columns:1fr;gap:36px}.section-wrap{padding:72px 20px}.projects-grid,.cert-grid{grid-template-columns:1fr}.project-card.featured,.cert-card.featured-cert{grid-column:span 1}.hero-right{display:flex; justify-content:center; margin-top:20px; order:-1}#hero{padding:0 20px}.hero-stats{gap:20px}.form-row{grid-template-columns:1fr}footer{padding:24px 20px}.cert-stats-row{grid-template-columns:1fr 1fr}}
+
+/* ===== PROJECTS & CERTIFICATIONS VISIBILITY / FORMAT FIX ===== */
+.section-intro{font-size:15px;color:var(--muted);line-height:1.8;max-width:680px;margin-top:-4px}
+.projects-heading{margin-bottom:40px}
+.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch}
+.project-card{display:flex;flex-direction:column;min-width:0;cursor:default}
+.project-card.featured{grid-column:span 2}
+.project-thumb{height:220px;flex-shrink:0}
+.project-card.featured .project-thumb{height:270px}
+.project-thumb-empty{background:radial-gradient(circle at 50% 45%,rgba(0,245,160,.10),transparent 58%),linear-gradient(135deg,#0f0f1a,#17172a)}
+.project-thumb-empty .thumb-icon{opacity:.55;font-size:58px;color:var(--accent)}
+.thumb-icon{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.thumb-icon img{width:100%;height:100%;object-fit:cover;display:block;opacity:1}
+.thumb-overlay{background:linear-gradient(180deg,rgba(5,5,8,.02) 30%,rgba(15,15,26,.92) 100%)}
+.project-featured-badge{position:absolute;right:16px;top:14px;padding:6px 10px;background:rgba(0,245,160,.12);border:1px solid rgba(0,245,160,.35);color:var(--accent);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;font-weight:700}
+.project-body{padding:26px;display:flex;flex-direction:column;flex:1}
+.project-title{font-size:21px;line-height:1.25;margin-bottom:11px}
+.project-desc{font-size:14px;line-height:1.8;margin-bottom:16px;color:#9ca3af}
+.project-tech{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+.project-tech span{padding:5px 9px;border:1px solid rgba(0,245,160,.16);background:rgba(0,245,160,.035);color:#a7f3d0;font-family:var(--font-mono);font-size:9px;letter-spacing:.04em}
+.project-links{margin-top:auto;display:flex;gap:10px}
+.plink{padding:8px 15px;color:var(--text);border-color:rgba(255,255,255,.11)}
+.plink:hover{color:var(--accent);border-color:var(--accent);background:rgba(0,245,160,.04)}
+.projects-filter{margin-bottom:34px}
+
+/* Certifications: clearer hierarchy, stronger contrast, consistent card heights */
+#certifications .section-title{margin-bottom:20px}
+.cert-intro{font-size:15px;max-width:720px;color:#9ca3af}
+.cert-filter{margin-bottom:34px}
+.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.cert-card{padding:28px;display:flex;flex-direction:column;min-height:320px;background:linear-gradient(145deg,#11111c,#0d0d16)}
+.cert-card.featured-cert{grid-column:span 2;min-height:280px}
+.cert-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,160,.035),transparent 45%);pointer-events:none}
+.cert-header,.cert-title,.cert-issuer,.cert-desc,.cert-skills-row,.cert-meta{position:relative;z-index:1}
+.cert-logo{width:48px;height:48px;font-size:21px;background:rgba(0,245,160,.06);border-color:rgba(0,245,160,.14)}
+.cert-title{font-size:18px;line-height:1.35;margin-bottom:7px}
+.featured-cert .cert-title{font-size:22px}
+.cert-issuer{font-size:11px;margin-bottom:12px}
+.cert-desc{font-size:13px;line-height:1.75;color:#9ca3af;margin-bottom:17px}
+.cert-skills-row{gap:7px}
+.cert-skill-tag{padding:4px 9px;color:#a7aab5}
+.cert-meta{margin-top:auto;padding-top:15px}
+.cert-link{font-size:10px;font-weight:700}
+.cert-stats-row{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.cert-stat{padding:22px 14px}
+.cert-stat-num{font-size:30px}
+.cert-stat-label{line-height:1.5}
+
+/* Make filter buttons functional with a clean hidden state */
+.project-card.project-hidden,.cert-card.cert-hidden{display:none}
+
+/* Better tablet/mobile presentation */
+@media(max-width:1024px){
+  .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-card.featured{grid-column:span 2}
+  .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cert-card.featured-cert{grid-column:span 2}
+}
+@media(max-width:700px){
+  .projects-grid,.cert-grid{grid-template-columns:1fr;gap:18px}
+  .project-card.featured,.cert-card.featured-cert{grid-column:span 1}
+  .project-thumb,.project-card.featured .project-thumb{height:205px}
+  .project-body,.cert-card{padding:21px}
+  .project-title,.featured-cert .cert-title{font-size:18px}
+  .cert-stats-row{grid-template-columns:1fr 1fr}
+  .project-featured-badge{font-size:9px}
+}
+
+
+/* ===== Testing Skills + DocMind AI additions ===== */
+.testing-skills{
+  margin-top:34px;
+  padding:28px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;
+  background:linear-gradient(145deg,#11111c,#0d0d16);
+}
+.skills-category-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:22px;
+}
+.skills-category-head .section-tag{margin:0}
+.skills-category-title{
+  margin:0;
+  font-size:20px;
+  line-height:1.3;
+}
+.testing-skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.testing-skill-card{
+  padding:18px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  background:rgba(255,255,255,.025);
+}
+.testing-skill-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.testing-skill-name{
+  font-weight:700;
+  color:#fff;
+}
+.testing-skill-percent{
+  font-size:13px;
+  font-weight:700;
+  color:#a78bfa;
+}
+.testing-progress{
+  height:7px;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+}
+.testing-progress span{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#8b5cf6,#c084fc);
+}
+.project-thumb-docmind{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 30%,rgba(139,92,246,.35),transparent 35%),
+    radial-gradient(circle at 70% 70%,rgba(59,130,246,.28),transparent 38%),
+    linear-gradient(135deg,#111827,#171126 55%,#0f172a);
+}
+.project-thumb-docmind .project-icon{
+  position:relative;
+  z-index:2;
+  width:78px;
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:1px;
+  box-shadow:0 18px 50px rgba(0,0,0,.3);
+}
+@media(max-width:700px){
+  .testing-skills{padding:20px}
+  .testing-skills-grid{grid-template-columns:1fr}
+  .skills-category-head{align-items:flex-start;flex-direction:column;gap:8px}
+}
+
 </style>
 </head>
 <body>
@@ -368,50 +530,161 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
       <div class="skill-category reveal"><div class="cat-icon">&#129504;</div><div class="cat-title">Soft Skills <span class="cat-count">4</span></div><div class="skill-tags"><span class="tag">Problem Solving</span><span class="tag">Team Collaboration</span><span class="tag">Communication</span><span class="tag">Technical Writing</span></div></div>
     </div>
   </div>
+
+<div class="skills-category reveal testing-skills">
+  <div class="skills-category-head">
+    <span class="section-tag">Testing</span>
+    <h3 class="skills-category-title">Testing &amp; Automation</h3>
+  </div>
+  <div class="testing-skills-grid">
+    <div class="testing-skill-card">
+      <div class="testing-skill-top">
+        <span class="testing-skill-name">JUnit</span>
+        <span class="testing-skill-percent">90%</span>
+      </div>
+      <div class="testing-progress"><span style="width:90%"></span></div>
+    </div>
+    <div class="testing-skill-card">
+      <div class="testing-skill-top">
+        <span class="testing-skill-name">Mockito</span>
+        <span class="testing-skill-percent">50%</span>
+      </div>
+      <div class="testing-progress"><span style="width:50%"></span></div>
+    </div>
+    <div class="testing-skill-card">
+      <div class="testing-skill-top">
+        <span class="testing-skill-name">Selenium</span>
+        <span class="testing-skill-percent">30%</span>
+      </div>
+      <div class="testing-progress"><span style="width:30%"></span></div>
+    </div>
+  </div>
+</div>
+
 </section>
 <section id="projects">
   <div class="section-wrap">
-    <div class="reveal" style="margin-bottom:44px">
+    <div class="reveal projects-heading">
       <div class="section-tag">My Work</div>
       <h2 class="section-title">Academic &amp; Personal Projects</h2>
       <div class="section-line"></div>
+      <p class="section-intro">Selected projects demonstrating my experience across frontend development, backend systems, AI, and IoT.</p>
     </div>
-    <div class="projects-filter reveal">
-      <button class="filter-btn active">All</button>
-      <button class="filter-btn">Full Stack</button>
-      <button class="filter-btn">Frontend</button>
-      <button class="filter-btn">Backend</button>
+
+    <div class="projects-filter reveal" aria-label="Project filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="backend">Backend / AI</button>
+      <button class="filter-btn" data-filter="iot">IoT</button>
     </div>
+
     <div class="projects-grid">
-      <div class="project-card reveal">
-        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/hotelreviewer.png"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Spring Boot</span><span class="ptag">React.js</span><span class="ptag">Redis</span></div></div>
-        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">CheckMyStay - An Hotel Reviewer Webpage  </h3><p class="project-desc">Developed a responsive React-based hotel management platform with Auth0 authentication, hotel search and details, favorites, ratings, reviews, user profiles, API service integration using Axios, and responsive UI components powered by React Router, TanStack Query, Tailwind CSS, and Vite.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">&#10003; Code</a></div></div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/securescan.png"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">MERN</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
-        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">SecureScan - An URL scanner webpage </h3><p class="project-desc">SecureScan is a full-stack cybersecurity platform that automates website vulnerability assessments, including DNS, SSL/TLS, open-port, and HTTP security checks.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">&#10003; Code</a></div></div>
-      </div>
-      <div class="project-card featured reveal">
-        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/portfolio.png" alt="Portfolio Website" /></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag"> TailwindCSS</span><span class="ptag">JavaScript</span></div></div>
-        <div class="project-body"><div class="project-num">01 &mdash; Featured Project</div><h3 class="project-title">Portfolio Website</h3><p class="project-desc">A frontend project where I started my coding  jurning with my  first frontend project .</p><div class="project-links"></div><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="#" class="plink">&#10003; Code</a></div></div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-thumb"><div class="thumb-icon"><img   alt="AI Agent" /> </div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Python</span><span class="ptag">AI</span><span class="ptag">Machine Learning</span><span class="ptag">HTML5</span><span class="ptag">CSS</span></div></div>
-        <div class="project-body"><div class="project-num">02</div><h3 class="project-title">AI Agent</h3><p class="project-desc">"Jarvis is an autonomous AI agent that unifies isolated tools into one fluid, context-aware system to act on your behalf with precision and intelligence".</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="#" class="plink">&#10003; Code</a></div></div>
-      </div>
-      <div class="project-body">
-        <div class="project-thumb"><div class="thumb-icon"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Python</span><span class="ptag">Machine Learning</span><span class="ptag">Spring Boot</span><span class="ptag">Spring MVC</span><span class="ptag">MySQL</span></div></div></div>
-        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">Face Recognition Attendance Management System</h3><p class="project-desc">A biometric attendance solution that utilizes advanced facial recognition to automate check-ins. Users complete a one-time registration, allowing the system to verify identity and log attendance instantly through a contactless interface</p><div class="project-links"><a href="https://face-recognition-attendence-system-j1uldwpvu-hariom4.vercel.app" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/Face-Recognition-Attendence-System" class="plink">&#10003; Code</a></div></div>
-      </div>
-      
-      <div class="project-card reveal">
-        <div class="project-thumb"><div class="thumb-icon"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">HTML</span><span class="ptag">JavaScript</span><span class="ptag">React.js</span><span class="ptag">Spring Boot</span><span class="ptag">Spring MVC</span><span class="ptag">MySQL</span></div></div>
-        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">InterviewPre</h3><p class="project-desc">"Real interviews, real questions, real answers. Build your confidence by interacting with a community-driven library of authentic interview insights.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="#" class="plink">&#10003; Code</a></div></div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/greenmitra.png"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">MERN</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
-        <div class="project-body"><div class="project-num">03</div><h3 class="project-title">Soil Nutrition Monitoring System </h3><p class="project-desc">An advanced IoT solution designed for modern precision farming. Using high-sensitivity NPK and moisture sensors, the system provides continuous, real-time analysis of soil health, transmitting critical data to a centralized dashboard to optimize fertilizer use and maximize crop yields.</p><div class="project-links"><a href="#" class="plink">&#8599; Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">&#10003; Code</a></div></div>
-      </div>
+      <article class="project-card featured reveal" data-project-cat="fullstack">
+        <div class="project-thumb">
+          <div class="thumb-icon"><img src="assets/Images/portfolio.png" alt="Portfolio Website"></div>
+          <div class="thumb-overlay"></div>
+          <div class="project-featured-badge">01 · FEATURED</div>
+          <div class="project-tags-thumb"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">JavaScript</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">01 — Featured Project</div>
+          <h3 class="project-title">Professional Portfolio Website</h3>
+          <p class="project-desc">A modern responsive portfolio website showcasing my profile, technical skills, projects, certifications, education, and contact information with interactive animations.</p>
+          <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GSAP</span><span>Three.js</span></div>
+          <div class="project-links"><a href="#" class="plink">↗ Demo</a><a href="#" class="plink">✓ Code</a></div>
+        </div>
+      </article>
+<article class="project-card reveal" data-project-cat="fullstack">
+  <div class="project-thumb project-thumb-docmind">
+    <div class="project-thumb-overlay"></div>
+    <div class="project-icon">AI</div>
+    <span class="project-number">02</span>
+  </div>
+  <div class="project-body">
+    <div class="project-top">
+      <span class="project-type">AI / RAG</span>
+      <span class="project-status">Completed</span>
+    </div>
+    <h3 class="project-title">DocMind AI — RAG Document Q&amp;A Platform</h3>
+    <p class="project-desc">
+      An RAG-based platform that lets users upload documents and ask questions about their content.
+      It retrieves relevant document context before generating answers, while Redis is used for fast
+      response retrieval and improved query performance.
+    </p>
+    <div class="project-tech">
+      <span>RAG</span>
+      <span>Redis</span>
+      <span>Document Q&amp;A</span>
+      <span>AI</span>
+    </div>
+    <div class="project-links">
+      <a href="#" class="project-link">View Project <span>↗</span></a>
+      <a href="#" class="project-link secondary">GitHub <span>↗</span></a>
+    </div>
+  </div>
+</article>
+
+
+      <article class="project-card reveal" data-project-cat="fullstack">
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/hotelreviewer.png" alt="CheckMyStay"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Spring Boot</span><span class="ptag">React.js</span><span class="ptag">Redis</span></div></div>
+        <div class="project-body">
+          <div class="project-num">02</div><h3 class="project-title">CheckMyStay — Hotel Reviewer</h3>
+          <p class="project-desc">Responsive hotel platform with authentication, hotel search and details, favorites, ratings, reviews, user profiles, Axios API integration, React Router, TanStack Query, Tailwind CSS, and Vite.</p>
+          <div class="project-tech"><span>React.js</span><span>Spring Boot</span><span>REST API</span><span>Redis</span></div>
+          <div class="project-links"><a href="#" class="plink">↗ Demo</a><a href="#" class="plink">✓ Code</a></div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-project-cat="fullstack">
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/securescan.png" alt="SecureScan"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">MERN</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
+        <div class="project-body">
+          <div class="project-num">03</div><h3 class="project-title">SecureScan — URL Scanner</h3>
+          <p class="project-desc">A full-stack cybersecurity platform that automates website vulnerability assessments, including DNS, SSL/TLS, open-port, and HTTP security checks.</p>
+          <div class="project-tech"><span>React.js</span><span>Firebase</span><span>Security</span><span>REST API</span></div>
+          <div class="project-links"><a href="#" class="plink">↗ Demo</a><a href="#" class="plink">✓ Code</a></div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-project-cat="backend">
+        <div class="project-thumb project-thumb-empty"><div class="thumb-icon">🤖</div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Python</span><span class="ptag">AI</span><span class="ptag">ML</span></div></div>
+        <div class="project-body">
+          <div class="project-num">04</div><h3 class="project-title">AI Agent — Jarvis</h3>
+          <p class="project-desc">An autonomous AI agent concept that unifies isolated tools into one context-aware system to perform tasks with precision and intelligence.</p>
+          <div class="project-tech"><span>Python</span><span>AI</span><span>Machine Learning</span></div>
+          <div class="project-links"><a href="#" class="plink">↗ Demo</a><a href="#" class="plink">✓ Code</a></div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-project-cat="backend">
+        <div class="project-thumb project-thumb-empty"><div class="thumb-icon">◉</div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">Python</span><span class="ptag">ML</span><span class="ptag">Spring Boot</span><span class="ptag">MySQL</span></div></div>
+        <div class="project-body">
+          <div class="project-num">05</div><h3 class="project-title">Face Recognition Attendance Management System</h3>
+          <p class="project-desc">A biometric attendance solution using facial recognition to automate check-ins. Users complete one-time registration, enabling instant identity verification and contactless attendance logging.</p>
+          <div class="project-tech"><span>Python</span><span>Machine Learning</span><span>Spring Boot</span><span>MySQL</span></div>
+          <div class="project-links"><a href="https://face-recognition-attendence-system-j1uldwpvu-hariom4.vercel.app" class="plink">↗ Demo</a><a href="https://github.com/Hariom1-eng/Face-Recognition-Attendence-System" class="plink">✓ Code</a></div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-project-cat="backend">
+        <div class="project-thumb project-thumb-empty"><div class="thumb-icon">⌘</div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">HTML</span><span class="ptag">JavaScript</span><span class="ptag">React.js</span><span class="ptag">Spring Boot</span><span class="ptag">MySQL</span></div></div>
+        <div class="project-body">
+          <div class="project-num">06</div><h3 class="project-title">InterviewPre</h3>
+          <p class="project-desc">A community-driven interview preparation platform focused on real interview questions, practical answers, and authentic interview insights to build candidate confidence.</p>
+          <div class="project-tech"><span>React.js</span><span>Spring Boot</span><span>Spring MVC</span><span>MySQL</span></div>
+          <div class="project-links"><a href="#" class="plink">↗ Demo</a><a href="#" class="plink">✓ Code</a></div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-project-cat="iot">
+        <div class="project-thumb"><div class="thumb-icon"><img src="assets/Images/greenmitra.png" alt="Soil Nutrition Monitoring System"></div><div class="thumb-overlay"></div><div class="project-tags-thumb"><span class="ptag">IoT</span><span class="ptag">React.js</span><span class="ptag">Firebase</span></div></div>
+        <div class="project-body">
+          <div class="project-num">07</div><h3 class="project-title">Soil Nutrition Monitoring System — GreenMitra</h3>
+          <p class="project-desc">An IoT precision-farming solution using NPK, moisture, temperature, and humidity sensors to provide real-time soil analysis through a centralized dashboard and support crop recommendations.</p>
+          <div class="project-tech"><span>ESP32</span><span>NPK Sensors</span><span>React.js</span><span>Firebase</span></div>
+          <div class="project-links"><a href="#" class="plink">↗ Demo</a><a href="https://github.com/Hariom1-eng/soil-monitoring-dashboard" class="plink">✓ Code</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -424,163 +697,77 @@ footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify
       <div class="section-tag">Credentials</div>
       <h2 class="section-title">Certifications &amp;<br>Courses Completed</h2>
       <div class="section-line"></div>
-      <p class="cert-intro">A collection of certifications, online courses, and training programs I have completed to strengthen my technical foundation and stay current with industry practices. Replace these with your actual certificates and add your credential links.</p>
+      <p class="cert-intro">Professional certifications and technical courses that strengthen my foundation in Java, backend development, databases, cloud, and AI.</p>
     </div>
+
     <div class="cert-filter reveal">
-      <button class="cert-filter-btn active" data-filter="all">All</button>
-      <button class="cert-filter-btn" data-filter="web">Web Dev</button>
+      <button class="cert-filter-btn active" data-filter="all">All Certifications</button>
       <button class="cert-filter-btn" data-filter="backend">Backend / Java</button>
+      <button class="cert-filter-btn" data-filter="ai">AI / ML</button>
       <button class="cert-filter-btn" data-filter="cloud">Cloud</button>
       <button class="cert-filter-btn" data-filter="cs">CS Fundamentals</button>
     </div>
+
     <div class="cert-grid">
-
-      <div class="cert-card featured-cert reveal" data-cat="backend">
-        <div class="cert-header">
-          <div class="cert-logo">&#9749;</div>
-          <div class="cert-badges">
-            <span class="cert-status verified">Verified</span>
-            <span class="cert-platform-badge">LearnCodeWithDurgesh</span>
-          </div>
-        </div>
-        <div class="cert-title">Spring Boot 3, Spring 6 &amp; Hibernate &mdash; Full Course</div>
+      <article class="cert-card featured-cert reveal" data-cat="backend">
+        <div class="cert-header"><div class="cert-logo">☕</div><div class="cert-badges"><span class="cert-status verified">Verified</span><span class="cert-platform-badge">LearnCodeWithDurgesh</span></div></div>
+        <div class="cert-title">Spring Boot 3, Spring 6 &amp; Hibernate — Full Course</div>
         <div class="cert-issuer">LearnCodeWithDurgesh</div>
-        <div class="cert-desc">Comprehensive course covering Spring Core, Spring MVC, Spring Boot 3, Spring Security, JPA/Hibernate with MySQL, and REST API development. This course formed the backbone of my backend development skills.</div>
-        <div class="cert-skills-row">
-          <span class="cert-skill-tag">Spring Boot</span>
-          <span class="cert-skill-tag">Spring MVC</span>
-          <span class="cert-skill-tag">Spring Security</span>
-          <span class="cert-skill-tag">JPA</span>
-          <span class="cert-skill-tag">REST API</span>
-          <span class="cert-skill-tag">MySQL</span>
-        </div>
-        <div class="cert-meta">
-          <span class="cert-date">2026</span>
-          <a href="#" class="cert-link">&#8599; View Certificate</a>
-        </div>
-      </div>
+        <p class="cert-desc">Comprehensive course covering Spring Core, Spring MVC, Spring Boot 3, Spring Security, JPA/Hibernate with MySQL, and REST API development.</p>
+        <div class="cert-skills-row"><span class="cert-skill-tag">Spring Boot</span><span class="cert-skill-tag">Spring MVC</span><span class="cert-skill-tag">Spring Security</span><span class="cert-skill-tag">JPA</span><span class="cert-skill-tag">REST API</span><span class="cert-skill-tag">MySQL</span></div>
+        <div class="cert-meta"><span class="cert-date">2026</span><a href="#" class="cert-link">↗ View Certificate</a></div>
+      </article>
 
-      <div class="cert-card reveal" data-cat="web">
-        <div class="cert-header">
-          <div class="cert-logo">&#129504;</div>
-          <div class="cert-badges">
-            <span class="cert-status verified">Verified</span>
-            <span class="cert-platform-badge">NVIDIA</span>
-          </div>
-        </div>
-        <div class="cert-title">Fundamentals of Deep Learning &mdash; The Complete Training on Deep Learning</div>
-        <div class="cert-issuer">NVIDIA &mdash; Maximilian Schwarzm&uuml;ller</div>
-        <div class="cert-desc">In-depth Deep Learning course covering components, Linear Regression, Logistic Regression, Neural Networks, and AI Tools.</div>
-        <div class="cert-skills-row">
-          <span class="cert-skill-tag">AI</span>
-          <span class="cert-skill-tag">Machine Learning</span>
-          <span class="cert-skill-tag">Deep Learning</span>
-          <span class="cert-skill-tag">Neural Networks</span>
-        </div>
-        <div class="cert-meta">
-          <span class="cert-date">2026</span>
-          <a href="assets/Images/nvidia.png" class="cert-link">&#8599; View Certificate</a>
-        </div>
-      </div>
+      <article class="cert-card reveal" data-cat="ai">
+        <div class="cert-header"><div class="cert-logo">🧠</div><div class="cert-badges"><span class="cert-status verified">Verified</span><span class="cert-platform-badge">NVIDIA</span></div></div>
+        <div class="cert-title">Fundamentals of Deep Learning — Complete Training</div>
+        <div class="cert-issuer">NVIDIA — Maximilian Schwarzmüller</div>
+        <p class="cert-desc">Deep Learning training covering Linear Regression, Logistic Regression, Neural Networks, AI tools, and core deep learning concepts.</p>
+        <div class="cert-skills-row"><span class="cert-skill-tag">AI</span><span class="cert-skill-tag">Machine Learning</span><span class="cert-skill-tag">Deep Learning</span><span class="cert-skill-tag">Neural Networks</span></div>
+        <div class="cert-meta"><span class="cert-date">2026</span><a href="assets/Images/nvidia.png" class="cert-link">↗ View Certificate</a></div>
+      </article>
 
-      <div class="cert-card reveal" data-cat="web">
-        <div class="cert-header">
-          <div class="cert-logo">&#127912;</div>
-          <div class="cert-badges">
-            <span class="cert-status verified">Verified</span>
-            <span class="cert-platform-badge">NPTEL</span>
-          </div>
-        </div>
-        <div class="cert-title">Fundamental of  Object Oriented Programming</div>
-        <div class="cert-issuer">NPTEL &mdash; IIT Roorkee</div>
-        <div class="cert-desc"></div>
-        <div class="cert-skills-row">
-          <span class="cert-skill-tag">HTML5</span>
-          <span class="cert-skill-tag">CSS3</span>
-          <span class="cert-skill-tag">Flexbox</span>
-          <span class="cert-skill-tag">CSS Grid</span>
-        </div>
-        <div class="cert-meta">
-          <span class="cert-date">2023</span>
-          <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS34S54720027004308767" class="cert-link">&#8599; View Certificate</a>
-        </div>
-      </div>
+      <article class="cert-card reveal" data-cat="cs">
+        <div class="cert-header"><div class="cert-logo">◎</div><div class="cert-badges"><span class="cert-status verified">Verified</span><span class="cert-platform-badge">NPTEL</span></div></div>
+        <div class="cert-title">Fundamentals of Object Oriented Programming</div>
+        <div class="cert-issuer">NPTEL — IIT Roorkee</div>
+        <p class="cert-desc">Course focused on object-oriented programming fundamentals and core programming concepts.</p>
+        <div class="cert-skills-row"><span class="cert-skill-tag">OOP</span><span class="cert-skill-tag">Programming</span><span class="cert-skill-tag">Java</span></div>
+        <div class="cert-meta"><span class="cert-date">2023</span><a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS34S54720027004308767" class="cert-link">↗ View Certificate</a></div>
+      </article>
 
-      <div class="cert-card reveal" data-cat="cs">
-        <div class="cert-header">
-          <div class="cert-logo">&#128218;</div>
-          <div class="cert-badges">
-            <span class="cert-status verified">Verified</span>
-            <span class="cert-platform-badge">NPTEL</span>
-          </div>
-        </div>
-        <div class="cert-title">Programming in Java &mdash; NPTEL</div>
-        <div class="cert-issuer">NPTEL &mdash; IIT Kharagpur</div>
-        <div class="cert-desc">12-week government-certified course covering Java fundamentals, OOP concepts, Collections, Exception Handling, and Multithreading through IIT faculty.</div>
-        <div class="cert-skills-row">
-          <span class="cert-skill-tag">Java</span>
-          <span class="cert-skill-tag">OOP</span>
-          <span class="cert-skill-tag">Collections</span>
-          <span class="cert-skill-tag">Multithreading</span>
-        </div>
-        <div class="cert-meta">
-          <span class="cert-date">Jan-Apr 2025</span>
-          <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS57S124720071804308767" class="cert-link">&#8599; View Certificate</a>
-        </div>
-      </div>
-      <div class="cert-card reveal" data-cat="cs">
-        <div class="cert-header">
-          <div class="cert-logo">&#128218;</div>
-          <div class="cert-badges">
-            <span class="cert-status verified">Verified</span>
-            <span class="cert-platform-badge">GOOGLE</span>
-          </div>
-        </div>
+      <article class="cert-card reveal" data-cat="backend">
+        <div class="cert-header"><div class="cert-logo">☕</div><div class="cert-badges"><span class="cert-status verified">Verified</span><span class="cert-platform-badge">NPTEL</span></div></div>
+        <div class="cert-title">Programming in Java</div>
+        <div class="cert-issuer">NPTEL — IIT Kharagpur</div>
+        <p class="cert-desc">12-week course covering Java fundamentals, OOP, Collections, Exception Handling, and Multithreading.</p>
+        <div class="cert-skills-row"><span class="cert-skill-tag">Java</span><span class="cert-skill-tag">OOP</span><span class="cert-skill-tag">Collections</span><span class="cert-skill-tag">Multithreading</span></div>
+        <div class="cert-meta"><span class="cert-date">Jan–Apr 2025</span><a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS57S124720071804308767" class="cert-link">↗ View Certificate</a></div>
+      </article>
+
+      <article class="cert-card reveal" data-cat="cloud">
+        <div class="cert-header"><div class="cert-logo">☁</div><div class="cert-badges"><span class="cert-status verified">Verified</span><span class="cert-platform-badge">GOOGLE</span></div></div>
         <div class="cert-title">Google Cloud Fundamentals: Core Infrastructure</div>
         <div class="cert-issuer">Google Cloud Skills Boost</div>
-        <div class="cert-desc">Introductory course on Google Cloud Platform covering Compute Engine, Cloud Storage, Cloud SQL, and deploying containerized applications with Docker.</div>
-        <div class="cert-skills-row">
-          <span class="cert-skill-tag">AWS</span>
-          <span class="cert-skill-tag">Cloud Security</span>
-          <span class="cert-skill-tag">Scalable Infrastructure</span>
-          <span class="cert-skill-tag">EC2</span>
-        </div>
-        <div class="cert-meta">
-          <span class="cert-date">Jan-Apr 2025</span>
-          <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential" class="cert-link">&#8599; View Certificate</a>
-        </div>
-      </div>
+        <p class="cert-desc">Introduction to Google Cloud covering Compute Engine, Cloud Storage, Cloud SQL, and containerized application deployment with Docker.</p>
+        <div class="cert-skills-row"><span class="cert-skill-tag">Google Cloud</span><span class="cert-skill-tag">Compute Engine</span><span class="cert-skill-tag">Cloud Storage</span><span class="cert-skill-tag">Docker</span></div>
+        <div class="cert-meta"><span class="cert-date">2025</span><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential" class="cert-link">↗ View Certificate</a></div>
+      </article>
 
-      
-
-      <div class="cert-card reveal" data-cat="cs">
-        <div class="cert-header">
-          <div class="cert-logo">&#128451;&#65039;</div>
-          <div class="cert-badges">
-            <span class="cert-status verified">Verified</span>
-            <span class="cert-platform-badge">NPTEL</span>
-          </div>
-        </div>
-        <div class="cert-title"> Data Base Managment System &mdash; NPTEL</div>
-        <div class="cert-issuer">NPTEL -IIT Kharagpur</div>
-        <div class="cert-desc">Skill-based assessment covering advanced SQL &mdash; complex joins, subqueries, window functions, indexing strategies, and query optimization techniques.</div>
-        <div class="cert-skills-row">
-          <span class="cert-skill-tag">MySQL</span>
-          <span class="cert-skill-tag">Joins</span>
-          <span class="cert-skill-tag">Window Functions</span>
-          <span class="cert-skill-tag">Optimization</span>
-        </div>
-        <div class="cert-meta">
-          <span class="cert-date">2024</span>
-          <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS145S537200513" class="cert-link">&#8599; View Certificate</a>
-        </div>
-      </div>
-
+      <article class="cert-card reveal" data-cat="cs">
+        <div class="cert-header"><div class="cert-logo">▣</div><div class="cert-badges"><span class="cert-status verified">Verified</span><span class="cert-platform-badge">NPTEL</span></div></div>
+        <div class="cert-title">Database Management System</div>
+        <div class="cert-issuer">NPTEL — IIT Kharagpur</div>
+        <p class="cert-desc">Database and SQL training covering joins, subqueries, window functions, indexing strategies, and query optimization.</p>
+        <div class="cert-skills-row"><span class="cert-skill-tag">MySQL</span><span class="cert-skill-tag">SQL</span><span class="cert-skill-tag">Joins</span><span class="cert-skill-tag">Optimization</span></div>
+        <div class="cert-meta"><span class="cert-date">2024</span><a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS145S537200513" class="cert-link">↗ View Certificate</a></div>
+      </article>
     </div>
+
     <div class="cert-stats-row reveal">
-      <div class="cert-stat"><div class="cert-stat-num">5</div><div class="cert-stat-label">Certificates Earned</div></div>
-      <div class="cert-stat"><div class="cert-stat-num">1</div><div class="cert-stat-label">In Progress</div></div>
-      <div class="cert-stat"><div class="cert-stat-num">4</div><div class="cert-stat-label">Platforms</div></div>
+      <div class="cert-stat"><div class="cert-stat-num">6</div><div class="cert-stat-label">Certificates / Courses</div></div>
+      <div class="cert-stat"><div class="cert-stat-num">4</div><div class="cert-stat-label">Learning Platforms</div></div>
+      <div class="cert-stat"><div class="cert-stat-num">4</div><div class="cert-stat-label">Core Areas</div></div>
       <div class="cert-stat"><div class="cert-stat-num">300<span style="font-size:16px">+</span></div><div class="cert-stat-label">Learning Hours</div></div>
     </div>
   </div>
@@ -693,8 +880,8 @@ function initAnim(){
   gsap.to('.float-badge.b1',{y:-12,duration:2.4,repeat:-1,yoyo:true,ease:'sine.inOut'});
   gsap.to('.float-badge.b2',{y:10,duration:2,repeat:-1,yoyo:true,ease:'sine.inOut',delay:.6});
   gsap.to('.float-badge.b3',{y:-8,duration:2.8,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1});
-  document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');gsap.from('.project-card',{y:20,opacity:0,duration:.4,stagger:.08,ease:'power2.out'});});});
-  document.querySelectorAll('.cert-filter-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.cert-filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.cert-card').forEach(card=>{const show=f==='all'||card.dataset.cat===f;gsap.to(card,{opacity:show?1:0.15,scale:show?1:0.97,duration:.35,ease:'power2.out'});});});});
+  document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.project-card').forEach(card=>{const show=f==='all'||card.dataset.projectCat===f;card.classList.toggle('project-hidden',!show);if(show){gsap.fromTo(card,{y:18,opacity:0},{y:0,opacity:1,duration:.45,ease:'power2.out'});}});});});
+  document.querySelectorAll('.cert-filter-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.cert-filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.cert-card').forEach(card=>{const show=f==='all'||card.dataset.cat===f;card.classList.toggle('cert-hidden',!show);if(show){gsap.fromTo(card,{y:16,opacity:0},{y:0,opacity:1,duration:.4,ease:'power2.out'});}});});});
   gsap.to('.exp-empty-card',{boxShadow:'inset 0 0 40px rgba(0,245,160,0.04)',repeat:-1,yoyo:true,duration:3,ease:'sine.inOut',stagger:.5});
 }
 function handleSubmit(e){e.preventDefault();const btn=document.getElementById('submitBtn');btn.textContent='✓ Message Sent!';btn.style.background='transparent';btn.style.color='var(--accent)';btn.style.clipPath='none';btn.style.border='1px solid var(--accent)';setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='var(--accent)';btn.style.color='var(--bg)';btn.style.clipPath='polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))';btn.style.border='none';e.target.reset();},3000);}
